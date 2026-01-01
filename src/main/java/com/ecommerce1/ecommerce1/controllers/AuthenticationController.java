@@ -1,5 +1,6 @@
 package com.ecommerce1.ecommerce1.controllers;
 
+import org.json.JSONObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -40,7 +41,7 @@ public class AuthenticationController {
 			response.setHeader("Authorization","Bearer" + jwtResponse.getToken());
 			JSONObject responseBody= new JSONObject();
 			responseBody.put("userId", jwtResponse.getUserId());
-			responseBody.put("userId", jwtResponse.getRole()));
+			responseBody.put("userId", jwtResponse.getRole());
             return ResponseEntity.ok(jwtResponse);
 			
 		}else {

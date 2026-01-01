@@ -36,13 +36,19 @@ public class User implements UserDetails {
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Integer id;
 	
+	
 	@Column
 	private String firstName;
+	
+	
 	@Column
 	private String lastName;
+	
+	
 	@Column(name="fullname")
 	private String fullName;
 	
+
 	@Email
 	@Column(name="email", unique=true)
 	private String email;
@@ -56,7 +62,8 @@ public class User implements UserDetails {
 	public Collection<? extends GrantedAuthority> getAuthorities(){
 		return List.of(new SimpleGrantedAuthority("ROLE"+ role.name()));
 	}
-
+	
+	
 	@Override
 	public  String getPassword() {
 		return password;
@@ -82,6 +89,12 @@ public class User implements UserDetails {
 	}
 	
 	public boolean isEnabled() {
+		return true;
+	}
+
+
+	@Override
+	public boolean isCredentialsNonExpired() {
 		return true;
 	}
 
